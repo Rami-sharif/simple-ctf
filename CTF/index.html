@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTF Challenge Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Supabase Client Library - Load before other scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <div class="container">
+        <header>
+            <h1>🎯 منصة تحديات CTF</h1>
+            <p>اختبر مهاراتك في الأمن السيبراني!</p>
+            <a href="dashboard.html" class="dashboard-link">📊 لوحة التحكم</a>
+        </header>
+
+        <main>
+            <!-- Challenge 1: Hidden in Source Code -->
+            <div class="challenge-card" id="challenge1">
+                <div class="challenge-header">
+                    <h2>التحدي الأول: البحث في الكود المصدري</h2>
+                    <span class="status-badge" id="status1">⏳ قيد التنفيذ</span>
+                </div>
+                <div class="challenge-content">
+                    <p class="challenge-description">
+                        🔍 ابحث في الكود المصدري لهذه الصفحة. قد تجد شيئاً مثيراً للاهتمام!
+                    </p>
+                    <div class="flag-input-group">
+                        <input type="text" id="flag1" placeholder="أدخل العلم هنا (CTF{...})" class="flag-input">
+                        <input type="text" id="username1" placeholder="اسمك" class="username-input">
+                        <button onclick="submitFlag(1)" class="submit-btn">إرسال</button>
+                    </div>
+                    <div class="message" id="message1"></div>
+                </div>
+            </div>
+
+            <!-- Challenge 2: CyberChef Decryption -->
+            <div class="challenge-card" id="challenge2">
+                <div class="challenge-header">
+                    <h2>التحدي الثاني: فك التشفير</h2>
+                    <span class="status-badge" id="status2">⏳ قيد التنفيذ</span>
+                </div>
+                <div class="challenge-content">
+                    <p class="challenge-description">
+                        🔐 تم تشفير النص التالي. استخدم <a href="https://gchq.github.io/CyberChef/" target="_blank">CyberChef</a> لفك التشفير واكتشف العلم المخفي.
+                    </p>
+                    <div class="encrypted-text">
+                        <code>Q1RGe2N5YmVyY2hlZl9kZWNyeXB0X3N1Y2Nlc3N9</code>
+                    </div>
+                    <p class="hint">💡 تلميح: قد تحتاج إلى استخدام أكثر من عملية فك تشفير</p>
+                    <div class="flag-input-group">
+                        <input type="text" id="flag2" placeholder="أدخل العلم هنا (CTF{...})" class="flag-input">
+                        <input type="text" id="username2" placeholder="اسمك" class="username-input">
+                        <button onclick="submitFlag(2)" class="submit-btn">إرسال</button>
+                    </div>
+                    <div class="message" id="message2"></div>
+                </div>
+            </div>
+
+            <!-- Challenge 3: Image Steganography -->
+            <div class="challenge-card" id="challenge3">
+                <div class="challenge-header">
+                    <h2>التحدي الثالث: إخفاء المعلومات</h2>
+                    <span class="status-badge" id="status3">⏳ قيد التنفيذ</span>
+                </div>
+                <div class="challenge-content">
+                    <p class="challenge-description">
+                        🖼️ افحص الصورة أدناه بعناية. قد يكون هناك شيء مخفي!
+                    </p>
+                    <div class="image-container">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Crect width='400' height='300' fill='%232c3e50'/%3E%3Ctext x='50%25' y='50%25' font-family='Arial' font-size='24' fill='%23ecf0f1' text-anchor='middle' dominant-baseline='middle'%3ECTF Challenge%3C/text%3E%3C/svg%3E" 
+                             alt="صورة التحدي" 
+                             data-flag="CTF{image_steganography_win}"
+                             class="challenge-image">
+                    </div>
+                    <p class="hint">💡 تلميح: افحص خصائص الصورة في أدوات المطور</p>
+                    <div class="flag-input-group">
+                        <input type="text" id="flag3" placeholder="أدخل العلم هنا (CTF{...})" class="flag-input">
+                        <input type="text" id="username3" placeholder="اسمك" class="username-input">
+                        <button onclick="submitFlag(3)" class="submit-btn">إرسال</button>
+                    </div>
+                    <div class="message" id="message3"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden flag in HTML comment for Challenge 1 -->
+    <!-- CTF{hidden_in_source_code} -->
+    
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Also hidden in JavaScript for Challenge 1
+        // const hiddenFlag = "CTF{hidden_in_source_code}";
+        
+        // Initialize Supabase and check challenge status on page load
+        window.addEventListener('DOMContentLoaded', async function() {
+            await initSupabase();
+            await checkChallengeStatus();
+        });
+    </script>
+</body>
+</html>
+

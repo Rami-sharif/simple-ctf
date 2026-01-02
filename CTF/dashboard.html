@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - CTF Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Supabase Client Library - Load before other scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <div class="container">
+        <header>
+            <h1>📊 لوحة التحكم</h1>
+            <p>نتائج التحديات - أول من حل كل تحدٍ</p>
+            <a href="index.html" class="dashboard-link">🏠 العودة للصفحة الرئيسية</a>
+        </header>
+
+        <main>
+            <div class="dashboard-card">
+                <div class="dashboard-header">
+                    <h2>النتائج</h2>
+                    <button onclick="resetResults()" class="reset-btn">🔄 تصفير النتائج</button>
+                </div>
+                
+                <!-- Tabs Navigation -->
+                <div class="tabs-container">
+                    <button class="tab-button active" data-tab="challenge1" onclick="switchTab('challenge1')">
+                        التحدي الأول
+                    </button>
+                    <button class="tab-button" data-tab="challenge2" onclick="switchTab('challenge2')">
+                        التحدي الثاني
+                    </button>
+                    <button class="tab-button" data-tab="challenge3" onclick="switchTab('challenge3')">
+                        التحدي الثالث
+                    </button>
+                    <button class="tab-button" data-tab="completed" onclick="switchTab('completed')">
+                        🏆 المتصدرون
+                    </button>
+                </div>
+                
+                <div class="results-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>الترتيب</th>
+                                <th>اسم المستخدم</th>
+                                <th>وقت الحل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <tr>
+                                <td colspan="3" class="no-results">جاري التحميل...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-solved">0</div>
+                        <div class="stat-label">إجمالي الحلول</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-challenges">3</div>
+                        <div class="stat-label">إجمالي التحديات</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        let realtimeChannel = null;
+        
+        // Initialize Supabase and load dashboard on page load
+        window.addEventListener('DOMContentLoaded', async function() {
+            await initSupabase();
+            await displayDashboard();
+            
+            // Subscribe to real-time updates
+            realtimeChannel = subscribeToUpdates();
+        });
+        
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (realtimeChannel && supabase) {
+                supabase.removeChannel(realtimeChannel);
+            }
+        });
+    </script>
+</body>
+</html>
+
